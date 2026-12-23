@@ -1,5 +1,4 @@
-import { useCallback, useEffect } from 'react';
-import { useSessionStorage } from './useSessionStorage';
+import { useCallback, useEffect, useState } from 'react';
 import type { ModalOptions } from '../interfaces/types';
 import type { ModalProviderOptions } from '../components/ModalProvider';
 
@@ -36,22 +35,20 @@ export const useModalContext = ({
   currentModals: ModalQueueItem[];
   closeAllModals: () => void;
 } => {
-  const [activeModals, setActiveModals] = useSessionStorage('modals', []);
+  // Kept in memory only: modals hold callbacks and React elements, which can't be restored from storage.
+  const [activeModals, setActiveModals] = useState<ModalQueueItem[]>([]);
   const { universalLogs = false, rethrowOnCloseError = true } = options || {};
-  console.log('activeModals', activeModals);
 
   useEffect(() => {
     if(universalLogs)
     console.log('[UPDATED MODAL LIST]-->', activeModals);
-  }, [activeModals])
+  }, [activeModals, universalLogs])
 
   /** Closes a modal with the given ID.
    * @param id The ID of the modal to close.
    */
   const closeGivenModal = useCallback(
     (id: string) => {
-      console.log('fireclose');
-      
       setActiveModals((prev: ModalQueueItem[]) => {
         if (universalLogs) {
           console.log('[CLOSE MODAL]-->', id);
@@ -66,7 +63,7 @@ export const useModalContext = ({
       });
       // setActiveModals(activeModals.filter((am: ModalQueueItem) => am.id !== id));
     },
-    [activeModals, universalLogs, setActiveModals]
+    [universalLogs]
   );
 
   const closeAllModals = () => {

@@ -7,7 +7,7 @@ A simple tool for organized modals in your application.
 1. Import the proivider component
 
 ```
-import { ModalProvider } from 'react-modal-provider';
+import { ModalProvider } from '@qnit/react-modal-manager';
 ```
 
 2. Wrap your App in ModalProvider:
@@ -85,7 +85,7 @@ You can also create a component for provider to use by default using ``` ModalOv
 
 Inside your component, import ```ModalGeneric``` type
 ```
-import type { ModalGeneric } from "react-modal-provider";
+import type { ModalGeneric } from "@qnit/react-modal-manager";
 ```
 
 And set props for your component as:
